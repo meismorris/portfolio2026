@@ -7,7 +7,7 @@
   if (!("IntersectionObserver" in window)) { root.classList.remove("sr-ready"); return; }
 
   const SELECTOR = [
-    ".footer-panel",
+    ".site-footer",
     ".selected-projects__heading", ".selected-projects__row",
     ".about-hero__title", ".about-pills", ".about-intro", ".about-section",
     ".about-gallery__col > *", ".about-game",

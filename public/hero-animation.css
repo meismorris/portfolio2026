@@ -470,10 +470,9 @@ body { position: relative; }
 .framer-8ohpt5,
 .framer-11oly4t,
 .selected-projects,
-.case-navbar,
-.site-footer { background: transparent !important; }
+.case-navbar { background: transparent !important; }
 
-/* The ribbon ends by passing behind the footer card: it slides under the card's top edge and comes
+/* The ribbon ends by passing behind the footer band: it slides under the band's top edge and comes
    back out past its right edge before leaving the window. */
 /* The shared header blurs what is behind it, which would put a hard fuzzy edge on the ribbon. */
 body .case-navbar { -webkit-backdrop-filter: none; backdrop-filter: none; }

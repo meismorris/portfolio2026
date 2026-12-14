@@ -3,6 +3,8 @@ const { useRef, useState, useEffect, useCallback, useMemo } = React;
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 
 let underlineGradientCount = 0;
+// Shared across links, so every hover anywhere moves on to the next colour.
+let nextGradientIndex = 0;
 
 const globalSVGState = {
   nextIndex: Math.floor(Math.random() * 6),
@@ -26,6 +28,8 @@ export default function AnimatedSVGUnderline(props) {
     gap,
     isActive = false,
     underlineGradient, // optional list of colour stops, drawn left to right along the stroke
+    underlineGradients, // optional list of gradients: each hover draws with the next one
+    focusable = true, // false when the parent link already takes focus (footer links)
   } = props;
   // Each nav link is its own React root, so useId would repeat across links; a module counter stays unique.
   const gradientId = useRef(`ul-grad-${++underlineGradientCount}`).current;
@@ -62,6 +66,8 @@ export default function AnimatedSVGUnderline(props) {
   }, []);
 
   const [isHovered, setIsHovered] = useState(false);
+  const [cycledGradient, setCycledGradient] = useState(underlineGradients ? underlineGradients[0] : null);
+  const activeGradient = cycledGradient || underlineGradient;
   const [svgPath, setSvgPath] = useState(svgVariants[0]);
   const [svgKey, setSvgKey] = useState(0);
   const [nextIndex, setNextIndex] = useState(null);
@@ -77,9 +83,13 @@ export default function AnimatedSVGUnderline(props) {
     if (nextIndex === null) return;
     setSvgPath(svgVariants[nextIndex]);
     setSvgKey((prev) => prev + 1);
+    if (underlineGradients) {
+      setCycledGradient(underlineGradients[nextGradientIndex % underlineGradients.length]);
+      nextGradientIndex += 1;
+    }
     setIsHovered(true);
     setNextIndex(globalSVGState.getNextIndex());
-  }, [nextIndex, svgVariants]);
+  }, [nextIndex, svgVariants, underlineGradients]);
 
   const handleHoverEnd = useCallback(() => {
     setIsHovered(false);
@@ -171,7 +181,7 @@ export default function AnimatedSVGUnderline(props) {
       onHoverStart={handleHoverStart}
       onHoverEnd={handleHoverEnd}
       onClick={onClick}
-      tabIndex={0}
+      tabIndex={focusable ? 0 : undefined}
     >
       <span
         ref={textRef}
@@ -216,18 +226,18 @@ export default function AnimatedSVGUnderline(props) {
               }}
               shapeRendering="geometricPrecision"
             >
-              {underlineGradient && (
+              {activeGradient && (
                 <defs>
                   <linearGradient id={gradientId} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2={underlineWidth || 310} y2="0">
-                    {underlineGradient.map((c, i) => (
-                      <stop key={i} offset={underlineGradient.length > 1 ? i / (underlineGradient.length - 1) : 0} stopColor={c} />
+                    {activeGradient.map((c, i) => (
+                      <stop key={i} offset={activeGradient.length > 1 ? i / (activeGradient.length - 1) : 0} stopColor={c} />
                     ))}
                   </linearGradient>
                 </defs>
               )}
               <motion.path
                 d={scaledSvgPath}
-                stroke={underlineGradient ? `url(#${gradientId})` : "currentColor"}
+                stroke={activeGradient ? `url(#${gradientId})` : "currentColor"}
                 strokeWidth={effectiveStroke}
                 strokeLinecap="round"
                 fill="none"

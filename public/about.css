@@ -385,9 +385,8 @@ img { max-width: 100%; }
   .photocard__frame { width: min(300px, calc(100vw - 72px)); }
 }
 
-/* Header and footer line up with the about content (both are otherwise 1200px). */
-.case-navbar .case-navbar__inner,
-.site-footer .site-footer__inner { width: min(1305px, calc(100% - 48px)); }
+/* Header lines up with the about content (otherwise 1200px). */
+.case-navbar .case-navbar__inner { width: min(1305px, calc(100% - 48px)); }
 
 /* ---- Smaller screens ---- */
 @media (max-width: 1360px) {
@@ -400,13 +399,11 @@ img { max-width: 100%; }
   .about { width: min(677px, calc(100% - 48px)); }
   .about-columns { grid-template-columns: 1fr; gap: 64px; }
   .case-navbar .case-navbar__inner { width: min(677px, calc(100% - 48px)); }
-  .site-footer .site-footer__inner { width: min(677px, calc(100% - 48px)); }
 }
 
 @media (max-width: 600px) {
   .about { width: calc(100% - 32px); padding-top: 56px; }
-  .case-navbar .case-navbar__inner,
-  .site-footer .site-footer__inner { width: calc(100% - 32px); }
+  .case-navbar .case-navbar__inner { width: calc(100% - 32px); }
   .about-hero__hey { font-size: 28px; }
   .about-hero__name { font-size: 60px; }
   .about-hero .spark { left: calc(100% + .3em); }

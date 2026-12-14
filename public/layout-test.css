@@ -8,17 +8,15 @@
   --page: min(1312px, calc(100% - 2 * var(--gutter)));
 }
 
-/* ---- Header and footer: every page ---- */
-html .case-navbar .case-navbar__inner,
-html .site-footer .site-footer__inner {
+/* ---- Header: every page (the footer card sets its own width in site-nav.css) ---- */
+html .case-navbar .case-navbar__inner {
   width: var(--page);
   margin-right: auto;
   margin-left: auto;
 }
 
 /* Landing page: the Framer column is narrower than the window, so measure against the viewport. */
-html .framer-8ohpt5 > .case-navbar .case-navbar__inner,
-html .framer-8ohpt5 > .site-footer .site-footer__inner {
+html .framer-8ohpt5 > .case-navbar .case-navbar__inner {
   --landing-page: min(1312px, calc(100vw - 2 * var(--gutter)));
   width: var(--landing-page);
   /* Centre on the window even though the Framer column is narrower (auto margins can't go negative). */
@@ -50,18 +48,6 @@ html .framer-8ohpt5 > .site-footer .site-footer__inner {
 }
 @media (max-width: 1050px) {
   html .case-layout { width: min(1312px, calc(100% - 2 * var(--gutter))); }
-}
-
-/* ---- Footer: spans the full width between the page margins on every page and at every size ---- */
-html body:is(*) .site-footer .site-footer__inner {
-  width: var(--page);
-  margin-right: auto;
-  margin-left: auto;
-}
-html .framer-8ohpt5 > .site-footer .site-footer__inner {
-  width: var(--landing-page, min(1312px, calc(100vw - 2 * var(--gutter))));
-  margin-right: calc((100% - min(1312px, calc(100vw - 2 * var(--gutter)))) / 2);
-  margin-left: calc((100% - min(1312px, calc(100vw - 2 * var(--gutter)))) / 2);
 }
 
 /* ---- Header on the case studies: same width and position as the home page header at every size

@@ -53,92 +53,230 @@
   .case-navbar__links a[href*="linkedin.com"] { display: none; }
 }
 
-.site-footer { width: 100%; background: #fff; }
+/* ---- Footer (footer handoff, option 15, without the card): a plain section on the page, fixed sizes, the same on every page ---- */
 
-/* The footer box keeps each page's content edges (pages override its width); the panel inside scales
-   with it. Sizes come from the Figma frame (portfolio-2026, node 473:582), which is 1440px wide, so
-   1cqi = 14.4 Figma px and the footer looks the same in proportion on every page. */
-.site-footer__inner {
-  container-type: inline-size;
-  width: min(1200px, calc(100% - 48px));
+/* The frame keeps the footer inside the page margins; the footer itself caps at 1312px. */
+.site-footer-frame {
+  box-sizing: border-box;
+  width: calc(100% - 2 * clamp(16px, 4.5vw, 64px));
   margin: 0 auto;
-  padding: 56px 0 64px;
-  font-family: "Manrope", sans-serif;
+  padding: 32px 0 40px;
 }
+/* Landing page: the Framer column is narrower than the window, so measure against the viewport. */
+.framer-8ohpt5 > .site-footer-frame {
+  width: calc(100vw - 2 * clamp(16px, 4.5vw, 64px));
+  margin-right: calc((100% - (100vw - 2 * clamp(16px, 4.5vw, 64px))) / 2);
+  margin-left: calc((100% - (100vw - 2 * clamp(16px, 4.5vw, 64px))) / 2);
+}
+@media (max-width: 767px) { .site-footer-frame { padding: 24px 0 32px; } }
 
-/* Landing page: the Framer column is already 1200px wide, so size against the viewport instead. */
-.framer-8ohpt5 > .site-footer .site-footer__inner { width: min(1200px, calc(100vw - 48px)); }
 
-.footer-panel {
+.site-footer {
+  /* tokens */
+  /* same colors as the case study cards on the home page (.fml-panel__card / __subtitle) */
+  --footer-ink: #111111;
+  --footer-muted: rgba(0, 0, 0, 0.5);
+  --footer-icon-hover-bg: rgba(0, 0, 0, 0.06);
+  --footer-focus: #2f5bd3;
+  --toast-bg: #111111;
+  --toast-ink: #ffffff;
+  --toast-check: #86c2fc;
+
+  --size-email: 28px;
+  --size-body: 16px;
+  --size-small: 14px;
+
+  container-type: inline-size;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1312px;
+  margin: 0 auto;
+  padding: 24px 0 0;
   overflow: hidden;
-  border-radius: max(18px, 1.667cqi);
-  padding: max(28px, 5.69cqi) max(20px, 4.31cqi) max(20px, 3.33cqi); /* bottom: room under the wordmark */
-  background: #038bfb;
-  color: #fff;
-}
-
-.footer-cols { display: flex; flex-wrap: wrap; gap: max(28px, 3.33cqi) max(40px, 10.28cqi); }
-.footer-col { display: flex; flex-direction: column; align-items: flex-start; gap: max(14px, 1.667cqi); }
-
-.footer-tag {
-  margin: 0;
-  border-radius: max(12px, 1.11cqi);
-  padding: max(6px, .69cqi) max(14px, 1.39cqi);
-  background: #fff;
-  color: #000;
-  font-size: clamp(14px, 1.667cqi, 24px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+  color: var(--footer-ink);
+  /* font: the site font, inherited from the page */
   font-weight: 500;
-  line-height: normal;
-  white-space: nowrap;
 }
 
-.footer-links { display: flex; flex-direction: column; align-items: flex-start; gap: max(4px, .56cqi); }
-.footer-link {
-  color: #fff;
-  font-size: clamp(20px, 2.5cqi, 36px);
-  font-weight: 800;
-  line-height: normal;
+.site-footer a {
+  color: inherit;
   text-decoration: none;
 }
+/* No colour change on hover: the hand-drawn underline is the hover state. */
+/* Hand-drawn underline (hero-animation.js): hangs below the text so the row doesn't move. */
+.site-footer :is(.site-footer__nav a, .site-footer__email) { position: relative; display: inline-block; }
+.site-footer :is(.site-footer__nav a, .site-footer__email) > span > div { position: absolute !important; top: 100%; left: 50%; transform: translateX(-50%); }
+.site-footer a:focus-visible,
+.site-footer button:focus-visible {
+  outline: 2px solid var(--footer-focus);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
 
-.footer-icons { display: flex; align-items: center; gap: max(8px, .9cqi); }
-.footer-icon { display: block; width: clamp(40px, 4.44cqi, 64px); height: clamp(40px, 4.44cqi, 64px); }
-.footer-icon svg { display: block; width: 100%; height: 100%; }
+/* top group */
+.site-footer__top {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
 
-.site-footer a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; border-radius: 6px; }
+.site-footer__contact {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+}
 
-/* The big wordmark along the bottom edge (186px at 1440, so 12.94cqi). */
-.footer-wordmark {
-  /* Runs edge to edge like in Figma, past the panel's side padding. */
-  margin: max(24px, 5.6cqi) calc(-1 * max(20px, 4.31cqi)) 0;
-  font-family: "Figtree", "Manrope", sans-serif;
-  font-size: 12.94cqi;
+.site-footer__email {
+  font-size: var(--size-email);
   font-weight: 700;
-  line-height: .9;
-  text-align: center;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.site-footer__icons {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.site-footer__icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--footer-ink);
+  cursor: pointer;
+  transition: background-color 120ms ease;
+}
+.site-footer__icon:hover {
+  background: var(--footer-icon-hover-bg);
+  color: var(--footer-ink);
+}
+.site-footer__icon svg {
+  width: 26px;
+  height: 26px;
+}
+
+/* copy button + toast */
+.site-footer__copy {
+  position: relative;
+  display: inline-grid;
+}
+
+.site-footer__toast {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  transform: translate(-50%, 4px);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--toast-bg);
+  color: var(--toast-ink);
+  font-size: var(--size-small);
+  font-weight: 500;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(24, 24, 27, 0.18);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 120ms ease, transform 120ms ease;
+}
+.site-footer__toast svg {
+  width: 14px;
+  height: 14px;
+  color: var(--toast-check);
+}
+.site-footer__toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  transition: opacity 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.site-footer__toast.is-error svg {
+  display: none;
+}
+
+/* nav row */
+.site-footer__nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--size-body);
+}
+.site-footer__copyright {
+  margin-left: 20px;
+  color: var(--footer-muted);
+  font-size: var(--size-body);
+}
+
+/* wordmark: the one size outside the type scale; scales only to fit narrow screens */
+.site-footer__wordmark {
+  margin: 0;
+  font-size: 14.9cqi; /* fills the footer's width edge to edge (the text is 6.7× its font size wide in Onest) */
+  font-weight: 700;
+  line-height: 0.85;
+  letter-spacing: -0.05em;
   white-space: nowrap;
 }
 
-/* Truus-style hover wiggle: the text snaps between two tilts (steps, not easing). */
-@keyframes wiggle { from { transform: rotate(2deg); } to { transform: rotate(-2deg); } }
-@keyframes wiggle-4 { from { transform: rotate(7deg); } to { transform: rotate(-7deg); } }
-[data-wiggle-target] { display: inline-block; transform-origin: 50% 50%; }
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  [data-wiggle]:hover [data-wiggle-target] { animation: wiggle 0.3s steps(2, end) infinite; }
-  [data-wiggle="4"]:hover [data-wiggle-target] { animation-name: wiggle-4; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  [data-wiggle]:focus-visible [data-wiggle-target] { animation: wiggle 0.3s steps(2, end) infinite; }
-  [data-wiggle="4"]:focus-visible [data-wiggle-target] { animation-name: wiggle-4; }
+/* tablet */
+@media (max-width: 1023px) {
+  .site-footer {
+    gap: 36px;
+  }
+  .site-footer {
+    --size-email: 24px;
+  }
 }
 
-@media (max-width: 900px) {
-  .site-footer__inner { padding: 40px 0 48px; }
+/* phone */
+@media (max-width: 767px) {
+  .site-footer {
+    padding-top: 16px;
+    gap: 28px;
+    --size-email: 20px;
+  }
+  .site-footer__contact {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .site-footer__icons {
+    margin-left: -10px; /* optical alignment: icons have 9px of hit area around the glyph */
+  }
+  .site-footer__nav {
+    gap: 10px 20px;
+  }
+  .site-footer__copyright {
+    flex-basis: 100%;
+    margin-left: 0;
+    margin-top: 4px;
+  }
 }
 
-@media (max-width: 520px) {
-  .site-footer__inner { width: calc(100% - 32px); }
-  .framer-8ohpt5 > .site-footer .site-footer__inner { width: calc(100vw - 32px); }
+@media (prefers-reduced-motion: reduce) {
+  .site-footer__toast,
+  .site-footer__toast.is-visible {
+    transform: translate(-50%, 0);
+    transition: opacity 120ms linear;
+  }
+  .site-footer__icon {
+    transition: none;
+  }
 }
 
 /* ---- Page transition (page-transition.js): a blue wave that covers, then reveals ---- */

@@ -42,11 +42,14 @@
 
   .case-toc { font-size: 15px; }
 
-  /* Keep paragraphs to a comfortable line length (~75-85 characters); images and cards stay full width. */
+  /* Text runs the full width of the column so it ends where the cards and banner end
+     (it used to be capped at 720px for a ~75-85 character line). */
   .fml-tldr,
   .fml-head,
   .fml-body,
   .fml-sub p,
   .section-intro,
-  .intro-summary > p { max-width: 720px; }
+  .intro-summary > p { max-width: none; }
+  .fml-northstar__inner { width: 100%; }
+  .fml-note { max-width: none; }
 }

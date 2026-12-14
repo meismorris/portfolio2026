@@ -109,6 +109,25 @@ for (const [index, link] of [...navLinks].entries()) {
   );
 }
 
+// Footer text links get the same hand-drawn underline; the footer CSS sets their size.
+// Each hover draws in the next colour of the hero palette.
+for (const link of document.querySelectorAll(".site-footer__nav a, .site-footer__email")) {
+  const isEmail = link.classList.contains("site-footer__email");
+  createRoot(link).render(
+    React.createElement(AnimatedSVGUnderline, {
+      text: link.textContent.trim(),
+      textColor: "inherit",
+      underlineColor: navUnderlineGradients[0][1],
+      underlineGradients: navUnderlineGradients,
+      font: { fontFamily: "inherit", fontSize: "inherit", fontWeight: "inherit", letterSpacing: "inherit", lineHeight: "inherit" },
+      strokeWidth: 3,
+      gap: isEmail ? -10 : 2, // the email's underline is wider, so taller: pull it up under the text
+      focusable: false,
+      animationTransition: { type: "tween", duration: 0.6, ease: "easeInOut" },
+    })
+  );
+}
+
 const projectsSection = document.querySelector(".framer-11oly4t");
 if (projectsSection) {
   document.querySelector(".framer-10ff52h")?.remove();
