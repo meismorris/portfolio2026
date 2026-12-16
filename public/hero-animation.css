@@ -1153,3 +1153,14 @@ body .case-navbar { -webkit-backdrop-filter: none; backdrop-filter: none; }
   -webkit-mask: url("/figma-projects/card-stats/squircle.svg") center / 100% 100% no-repeat;
   mask: url("/figma-projects/card-stats/squircle.svg") center / 100% 100% no-repeat;
 }
+
+/* SurfAI card: the Surf logo on the dusk gradient sits over the case study's reel; on hover or
+   keyboard focus it fades out and the reel plays (SurfiPanel.jsx). */
+.surfi-panel__reel,
+.surfi-panel__still { position: absolute; inset: 0; z-index: 1; display: block; width: 100%; height: 100%; object-fit: cover; }
+.surfi-panel__still { z-index: 2; background: #141922 url(/figma-projects/surfi-panel/mesh-dusk.webp) center / cover no-repeat; transition: opacity .35s ease; }
+@media (prefers-reduced-motion: no-preference) {
+  .surfi-panel:hover .surfi-panel__still,
+  .surfi-panel:focus-visible .surfi-panel__still { opacity: 0; }
+}
+.surfi-panel .fml-panel__banner { background: #12151f; }
