@@ -351,6 +351,9 @@ export default function SelectedProjects() {
         </header>
         <div className="selected-projects__list">
           <div className="selected-projects__row selected-projects__row--panel">
+            <SurfiPanel />
+          </div>
+          <div className="selected-projects__row selected-projects__row--panel">
             <FindMyLabPanel />
           </div>
           <div className="selected-projects__row selected-projects__row--panel">
@@ -358,9 +361,6 @@ export default function SelectedProjects() {
           </div>
           <div className="selected-projects__row selected-projects__row--panel">
             <TrailheadPanel />
-          </div>
-          <div className="selected-projects__row selected-projects__row--panel">
-            <SurfiPanel />
           </div>
         </div>
       </div>
