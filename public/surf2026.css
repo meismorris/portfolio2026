@@ -1,0 +1,123 @@
+/* Surf AI case study (surf2026.html). Everything else on the page uses the shared case-study styles
+   (findmylab2026.css + fml-case.css); this file only adds the Surf-specific pieces: the banner reel,
+   the four decision graphics, before/after, the How Might We card and the ranking pyramid.
+   Colors: mostly black, white and gray. Color only appears inside the decision graphics, on purpose. */
+
+/* ---- Banner: the reel, 16:9 with 24px corners (other case banners are 1.9-2.6:1, same width) ---- */
+.srf-banner { overflow: hidden; aspect-ratio: 16 / 9; border-radius: 24px; background: #12151f; }
+.srf-banner__video { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* ---- Shared gray panel for the graphics (same surface, radius and caption as .fml-media) ---- */
+.fml-section > * + .srf-vis,
+.fml-section > * + .srf-hmw,
+.fml-section > * + .srf-rank { margin-top: 32px; }
+.srf-vis { margin: 0; border-radius: 24px; padding: 48px 40px 36px; background: #f9f9f9; text-align: center; }
+.srf-vis__stage { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 40px; text-align: left; }
+.srf-vis figcaption { margin: 24px auto 0; color: rgba(0,0,0,.5); font-size: 16px; line-height: 1.37; }
+.srf-card { border: 1px solid #ededed; border-radius: 16px; background: #fff; }
+
+.srf-tag { display: inline-block; border-radius: 6px; padding: 3px 8px; font-size: 14px; font-weight: 600; line-height: 1.37; white-space: nowrap; }
+.srf-tag--blue { background: #e6f4ff; color: #0c6fcc; }
+.srf-tag--up { background: #e4f6e6; color: #079726; }
+.srf-tag--down, .srf-tag--big { background: #fde9e6; color: #d9442f; }
+.srf-tag--med { background: #fff4db; color: #a86a00; }
+.srf-tag--gray { background: #f3f4f6; color: #4b5563; }
+
+/* Decision 1: two levels (blue = every visit, purple dashed = one click away) */
+.srf-levels { display: flex; width: min(440px, 100%); flex-direction: column; gap: 10px; padding: 20px; }
+.srf-levels__row { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-radius: 10px; padding: 12px 14px; font-size: 14px; }
+.srf-levels__row--now { border: 1.5px solid #008cff; background: #fff; }
+.srf-levels__row--later { border: 1.5px dashed rgba(105,50,255,.45); color: rgba(0,0,0,.5); }
+.srf-levels__k { color: #000; font-weight: 700; }
+.srf-legend { display: flex; max-width: 240px; flex-direction: column; gap: 16px; color: rgba(0,0,0,.75); font-size: 16px; line-height: 1.4; }
+.srf-legend > div { display: flex; align-items: flex-start; gap: 10px; }
+.srf-legend strong { color: #000; }
+.srf-legend__sw { flex: none; width: 14px; height: 14px; margin-top: 4px; border-radius: 4px; }
+.srf-legend__sw--now { border: 1.5px solid #008cff; }
+.srf-legend__sw--later { border: 1.5px dashed rgba(105,50,255,.6); }
+
+/* Decision 2: plain words */
+.srf-words { display: grid; width: min(620px, 100%); grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 16px 24px; }
+.srf-words__cell { border: 1px solid #ededed; border-radius: 12px; padding: 12px 16px; background: #fff; font-size: 16px; line-height: 1.37; }
+.srf-words__cell--old { color: rgba(0,0,0,.42); text-decoration: line-through; text-decoration-color: rgba(0,0,0,.25); }
+.srf-words__cell--new { color: #000; font-weight: 600; }
+.srf-words__arr { color: rgba(0,0,0,.5); }
+
+/* Decision 3: color only when it means something */
+.srf-chips { display: flex; flex-direction: column; gap: 12px; }
+.srf-chips__row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; color: rgba(0,0,0,.75); font-size: 16px; }
+
+/* Decision 4: collapsed vs open */
+.srf-collapse { display: flex; width: min(360px, 100%); flex-direction: column; gap: 10px; padding: 16px; }
+.srf-collapse__row { display: flex; align-items: center; justify-content: space-between; border: 1px solid #ededed; border-radius: 12px; padding: 12px 14px; color: #000; font-size: 14px; font-weight: 600; }
+.srf-collapse__row em { border: 1px solid #ededed; border-radius: 999px; padding: 4px 10px; color: rgba(0,0,0,.5); font-size: 14px; font-style: normal; font-weight: 500; }
+.srf-collapse__row--open { border-color: #d4d4d8; }
+.srf-collapse__table { display: flex; flex-direction: column; gap: 7px; padding: 4px 14px 8px; }
+.srf-collapse__table i { display: block; height: 8px; border-radius: 4px; background: #f0f0f2; }
+
+/* ---- What I got wrong: before / after ---- */
+.srf-ba { display: grid; grid-template-columns: .62fr 1fr; align-items: start; gap: 24px; text-align: left; }
+.srf-ba__cap { margin: 0 0 10px; color: rgba(0,0,0,.5); font-size: 14px; font-weight: 600; }
+.srf-ba__cap--after { color: #000; }
+.srf-ba__shot { overflow: hidden; border: 1px solid #ededed; border-radius: 14px; background: #fff; }
+.srf-ba__shot--after { border: 1.5px solid #000; }
+.srf-ba__shot img { display: block; width: 100%; height: auto; }
+
+/* ---- Research insights: the FindMyLab block in gray, no icons or color (on purpose) ---- */
+.srf-insights .fml-insight { min-height: 0; }
+.srf-insights .fml-insight__solution { border: 1px solid #ededed; border-radius: 12px; background: #fff; color: rgba(0,0,0,.75); }
+.srf-insights .fml-insight__tag { color: rgba(0,0,0,.5); }
+
+/* ---- The problems: P1-P3 cards (card-title size, not big-number size) ---- */
+.srf-probs .fml-finding { min-height: 0; justify-content: flex-start; gap: 8px; }
+.srf-probs .fml-finding strong { font-size: 20px; line-height: 1.37; }
+
+/* ---- How might we: the North Star card, in black ---- */
+.srf-hmw { border-radius: 24px; padding: 48px 32px; background: #000; color: #fff; }
+.srf-hmw__inner { display: flex; width: 100%; flex-direction: column; gap: 24px; margin: 0 auto; }
+.srf-hmw__label { margin: 0; color: rgba(255,255,255,.55); font-size: 16px; font-weight: 700; text-transform: uppercase; }
+.srf-hmw__q { margin: 0; color: #fff; font-size: 20px; font-weight: 700; line-height: 1.4; text-wrap: balance; }
+.srf-hmw__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.srf-hmw__list li { border-radius: 16px; padding: 16px; background: rgba(255,255,255,.08); color: rgba(255,255,255,.85); font-size: 16px; line-height: 1.45; }
+.srf-hmw__list strong { display: block; margin-bottom: 4px; color: #fff; }
+
+/* ---- Deciding what matters: bars narrow going down, the reason beside each ---- */
+.srf-rank { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.srf-rank li { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 32px; }
+.srf-rank__bar { display: flex; width: var(--w); height: 40px; align-items: center; justify-content: center; justify-self: center; border-radius: 10px; background: #f3f3f5; color: #000; font-size: 16px; font-weight: 600; white-space: nowrap; }
+.srf-rank li:first-child .srf-rank__bar { background: #000; color: #fff; }
+.srf-rank li:nth-child(1) { --w: 100%; }
+.srf-rank li:nth-child(2) { --w: 84%; }
+.srf-rank li:nth-child(3) { --w: 68%; }
+.srf-rank li:nth-child(4) { --w: 52%; }
+.srf-rank li:nth-child(5) { --w: 40%; }
+.srf-rank p { margin: 0; color: rgba(0,0,0,.5); font-size: 16px; line-height: 1.45; }
+
+/* ---- Takeaways: two paragraphs in one answer ---- */
+.fml-takeaways dd p { margin: 0; }
+.fml-takeaways dd p + p { margin-top: 12px; }
+
+/* ---- Phones ---- */
+@media (max-width: 700px) {
+  .srf-vis { padding: 24px 16px; }
+  .srf-vis__stage { gap: 24px; }
+  .srf-vis figcaption { margin-top: 16px; }
+  .srf-legend { max-width: none; }
+  .srf-words { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 10px 8px; }
+  .srf-words__cell { padding: 10px 12px; font-size: 14px; }
+  .srf-chips__row { font-size: 14px; }
+  .srf-ba { grid-template-columns: 1fr; }
+  .srf-probs .fml-finding strong { font-size: 18px; }
+  .srf-hmw { padding: 32px 24px; }
+  .srf-hmw__inner { gap: 16px; }
+  .srf-hmw__q { font-size: 18px; }
+  .srf-hmw__list { grid-template-columns: 1fr; }
+  .srf-rank { gap: 12px; }
+  .srf-rank li { grid-template-columns: 1fr; gap: 4px; }
+  .srf-rank__bar { width: auto; justify-self: start; height: 36px; padding: 0 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .srf-banner__video { display: none; }
+  .srf-banner { background: #12151f url("/posters/surf-reel.jpg") center / cover no-repeat; }
+}

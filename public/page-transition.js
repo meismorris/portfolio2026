@@ -22,6 +22,7 @@
   const CASE_STUDIES = {
     "/findmylab2026": { key: "findmylab", name: "FindMyLab" },
     "/cattlelog": { key: "cattlelog", name: "Cattlelog" },
+    "/surf2026": { key: "surf", name: "Surf AI" },
   };
   const caseStudyFor = (url) => CASE_STUDIES[url.pathname.replace(/\.html$|\/$/, "")];
 

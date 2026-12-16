@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    <title>Surf AI Case Study | morris lam</title>
+    <meta name="description" content="How a custom SEO dashboard helped Surf AI’s team see what to fix each week in under two minutes.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Manrope:wght@700&display=swap">
+<link rel="icon" type="image/png" href="/favicon.png?v=1">
+<link rel="stylesheet" href="/site-nav.css?v=39">
+<script>try{var v=sessionStorage.getItem("pt-entering");if(v&&!matchMedia("(prefers-reduced-motion: reduce)").matches){var r=document.documentElement;r.classList.add("pt-entering");if(v==="findmylab"||v==="cattlelog"||v==="surf")r.setAttribute("data-pt-label",v)}}catch(e){}</script>
+<script src="/page-transition.js?v=4" defer></script>
+<script src="/vendor/lenis.min.js?v=1.3.26" defer></script>
+<script src="/smooth-scroll.js?v=1" defer></script>
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("sr-ready");setTimeout(function(){if(!window.__srLoaded)document.documentElement.classList.remove("sr-ready")},4000)}</script>
+<script src="/reveal.js?v=3" defer></script>
+    <link rel="stylesheet" href="/findmylab2026.css?v=20261123-2">
+    <link rel="stylesheet" href="/fml-case.css?v=28">
+    <link rel="stylesheet" href="/surf2026.css?v=1">
+    <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("reveal-ready");</script>
+  <link rel="stylesheet" href="/layout-test.css?v=9"><!-- TEST: standard page gutter; delete this line to revert -->
+  <link rel="stylesheet" href="/case-type-scale-test.css?v=3"><!-- TEST: smaller type + narrower column; delete this line to revert -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@100..900&display=swap"><link rel="stylesheet" href="/all-manrope.css?v=2"><!-- TEMP: everything in one font (Onest trial; Manrope before) -->
+    <link rel="stylesheet" href="/type-scale.css?v=5"><!-- TEMP: six-size type scale -->
+</head>
+  <body>
+    <a class="skip-link" href="#case-main">Skip to case study</a>
+    <header class="case-navbar">
+      <div class="case-navbar__inner">
+        <a class="case-navbar__brand" href="/" aria-label="morris lam home">morris lam</a>
+        <nav class="case-navbar__links" aria-label="Primary navigation">
+          <a href="/about">about</a>
+          <a href="/sidequests">sidequests</a>
+          <a href="https://www.linkedin.com/in/morrislam/">linkedin</a>
+          <a href="https://drive.google.com/file/d/1N7azNvvcwgFUNwlC41Dgx3ChEKDTGv8W/view?usp=sharing">resume</a>
+        </nav>
+      </div>
+    </header>
+        <div class="case-layout">
+      <nav class="case-toc" aria-label="On this page">
+        <div class="case-toc__track">
+        <a class="case-toc__back" href="/"><svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path stroke-miterlimit="10" d="M4 12h16"/><path stroke-linejoin="round" d="M11.033 4.34L4.46 10.911a1.53 1.53 0 0 0 0 2.176l6.573 6.573"/></g></svg>back</a>
+        <a href="#intro">intro</a>
+        <a href="#dashboard">dashboard</a>
+        <a href="#decisions">key decisions</a>
+        <a href="#pivot">what I got wrong</a>
+        <a href="#process">how I got there</a>
+        <a href="#results">results</a>
+        </div>
+      </nav>
+
+      <main class="case-content" id="case-main">
+        <figure class="case-banner srf-banner">
+          <video class="srf-banner__video" autoplay muted loop playsinline preload="metadata" poster="/posters/surf-reel.jpg" width="1920" height="1080" aria-label="Surf SEO dashboard reel: SEO jargon falls away, the question what do we fix appears, the dashboard rises, this week's three fixes come forward, and the dashboard collapses into the Surf logo">
+            <source src="/videos/surf-reel.mp4" type="video/mp4">
+          </video>
+        </figure>
+
+        <header class="fml-intro" id="intro">
+          <h1 class="fml-title fml-reveal">Helping Surf AI’s team find their top SEO fixes in under two minutes</h1>
+
+          <div class="fml-tldr fml-reveal">
+            <p class="fml-tldr__label">TLDR</p>
+            <p>Surf AI builds an AI research assistant for crypto. Their team tracked SEO in a tool made for SEO specialists, so nobody really opened it. <strong>They just wanted to see how the site was doing and what to fix.</strong></p>
+            <p>I led research and owned what goes on the dashboard, in what order, and what stays tucked away. The top of the page answers one question: what do we fix this week? Everything else is one click away.</p>
+            <p>Our developers built it in 8 weeks, and it shipped to Surf’s internal team.</p>
+          </div>
+
+          <div class="fml-overview">
+            <dl class="fml-facts fml-reveal">
+              <div><dt>Role</dt><dd>Product designer</dd></div>
+              <div><dt>Timeline</dt><dd>8 weeks</dd></div>
+              <div><dt>Team</dt><dd>4 product designers<br>3 software engineers<br>1 product manager</dd></div>
+              <div><dt>Contribution</dt><dd>Research<br>Information architecture<br>Product design</dd></div>
+            </dl>
+          </div>
+        </header>
+
+        <section class="fml-section" id="dashboard">
+          <div class="fml-head fml-reveal">
+            <p class="fml-label">The dashboard</p>
+            <h2>See what to fix and get back to work</h2>
+            <p>This is what shipped to Surf’s team. The SEO score and this week’s fixes sit at the top. The four stats come next, in plain words. Graphs, full lists, and every other issue wait until you ask for them.</p>
+          </div>
+          <figure class="fml-media fml-reveal">
+            <div class="fml-media__screen">
+              <video class="fml-video" autoplay muted loop playsinline preload="metadata" poster="/posters/surf-demo.jpg" width="1920" height="1200" aria-label="Screen recording of a check-in on the Surf SEO dashboard: the page loads, this week's three actions open, one fix is read and checked off on the Issues page, then the visits graph opens">
+                <source src="/videos/surf-demo.mp4" type="video/mp4">
+              </video>
+            </div>
+            <figcaption>A typical check-in: see the score, open this week’s fixes, read one, check it off, then peek at a graph.</figcaption>
+          </figure>
+        </section>
+
+        <section class="fml-section" id="decisions">
+          <div class="fml-head fml-reveal">
+            <p class="fml-label">Key decisions</p>
+            <h2>Four key decisions</h2>
+            <p>The old tools had three problems: too much on screen, too much jargon, and nothing that told the team what to fix. Each decision tackles at least one of them.</p>
+          </div>
+
+          <div class="fml-sub fml-reveal">
+            <h3>Lead with what to do instead of what happened</h3>
+            <p>Surf’s team checks in for a couple of minutes, a few times a week. Their old tools just showed numbers. So the top of the page answers one thing: <strong>what do we fix this week?</strong></p>
+            <p>You see the SEO score and the fixes, tagged big, medium, or small. Graphs and full lists are hidden behind “Show graph” and “Show all.”</p>
+          </div>
+          <figure class="srf-vis fml-reveal">
+            <div class="srf-vis__stage">
+              <div class="srf-levels srf-card" role="img" aria-label="Diagram of the dashboard's two levels. Seen on every visit: SEO score, this week's 3 fixes, 4 stats. One click away: graphs, top pages and keywords, other issues.">
+                <div class="srf-levels__row srf-levels__row--now"><span class="srf-levels__k">SEO score · 82</span><span class="srf-tag srf-tag--blue">2 big</span></div>
+                <div class="srf-levels__row srf-levels__row--now"><span class="srf-levels__k">This week’s 3 fixes</span><span class="srf-tag srf-tag--blue">3 medium</span></div>
+                <div class="srf-levels__row srf-levels__row--now"><span class="srf-levels__k">4 stats</span><span></span></div>
+                <div class="srf-levels__row srf-levels__row--later"><span>Graphs</span><span>Show graph</span></div>
+                <div class="srf-levels__row srf-levels__row--later"><span>Top pages and keywords</span><span>Show all</span></div>
+                <div class="srf-levels__row srf-levels__row--later"><span>Other issues</span><span>Show 4</span></div>
+              </div>
+              <div class="srf-legend" aria-hidden="true">
+                <div><span class="srf-legend__sw srf-legend__sw--now"></span><span><strong>Every visit.</strong> What you need for a two-minute check-in.</span></div>
+                <div><span class="srf-legend__sw srf-legend__sw--later"></span><span><strong>One click away.</strong> There when you want to dig in.</span></div>
+              </div>
+            </div>
+            <figcaption>Two levels: what you see on every visit, and what waits one click away.</figcaption>
+          </figure>
+
+          <div class="fml-sub fml-reveal">
+            <h3>Four stats in plain language</h3>
+            <p>There were dozens of metrics we could have shown. I cut it down to the four the team actually cared about: visits, Google clicks, visibility, and average Google rank. <strong>Each one is named for what it means to them.</strong> Not what an SEO expert would call it.</p>
+          </div>
+          <figure class="srf-vis fml-reveal">
+            <div class="srf-vis__stage">
+              <div class="srf-words">
+                <div class="srf-words__cell srf-words__cell--old">Impressions</div><span class="srf-words__arr" aria-hidden="true">→</span><div class="srf-words__cell srf-words__cell--new">Times seen on Google</div>
+                <div class="srf-words__cell srf-words__cell--old">Avg. position</div><span class="srf-words__arr" aria-hidden="true">→</span><div class="srf-words__cell srf-words__cell--new">Your average spot on Google</div>
+                <div class="srf-words__cell srf-words__cell--old">Critical / Warning / Info</div><span class="srf-words__arr" aria-hidden="true">→</span><div class="srf-words__cell srf-words__cell--new">Big / Medium / Small impact</div>
+              </div>
+            </div>
+            <figcaption>Labels a founder already uses, instead of SEO terms.</figcaption>
+          </figure>
+
+          <div class="fml-sub fml-reveal">
+            <h3>Color only when it means something</h3>
+            <p>Semrush taught us what not to do. When everything is blue, nothing stands out. So I went with black and white. Color shows up for only two things: whether a number went up or down, and how urgent a fix is.</p>
+            <p><strong>So anything in color is worth a look.</strong></p>
+          </div>
+          <figure class="srf-vis fml-reveal">
+            <div class="srf-vis__stage">
+              <div class="srf-chips">
+                <div class="srf-chips__row"><span class="srf-tag srf-tag--up">▲ 15.0%</span><span class="srf-tag srf-tag--down">▼ 23%</span><span>Up or down vs. last week</span></div>
+                <div class="srf-chips__row"><span class="srf-tag srf-tag--big">Big impact</span><span class="srf-tag srf-tag--med">Medium impact</span><span>How urgent a fix is</span></div>
+                <div class="srf-chips__row"><span class="srf-tag srf-tag--gray">Everything else</span><span>stays gray</span></div>
+              </div>
+            </div>
+            <figcaption>Just two jobs for color.</figcaption>
+          </figure>
+
+          <div class="fml-sub fml-reveal">
+            <h3>Details when you want them</h3>
+            <p>Top pages and top keywords are collapsed by default, with one line telling you the headline. <strong>A quick visit stays quick.</strong> If you want to go deeper, it’s right there.</p>
+          </div>
+          <figure class="srf-vis fml-reveal">
+            <div class="srf-vis__stage" role="img" aria-label="The same two sections collapsed, then with Top pages opened to show its table">
+              <div class="srf-collapse srf-card" aria-hidden="true">
+                <div class="srf-collapse__row">Top pages <em>Show all</em></div>
+                <div class="srf-collapse__row">Top keywords <em>Show all</em></div>
+              </div>
+              <div class="srf-collapse srf-card" aria-hidden="true">
+                <div class="srf-collapse__row srf-collapse__row--open">Top pages <em>Hide</em></div>
+                <div class="srf-collapse__table"><i style="width:92%"></i><i style="width:78%"></i><i style="width:85%"></i><i style="width:70%"></i></div>
+                <div class="srf-collapse__row">Top keywords <em>Show all</em></div>
+              </div>
+            </div>
+            <figcaption>Collapsed by default, open when you need the full list.</figcaption>
+          </figure>
+        </section>
+
+        <section class="fml-section" id="pivot">
+          <div class="fml-head fml-reveal">
+            <p class="fml-label">What I got wrong</p>
+            <h2>My first version showed everything at once</h2>
+            <p>I figured a dashboard should show everything, so my first version put it all on one page. Then Surf’s marketing lead told us the team checks in a few times a week and just wants a fast read. <strong>Our “complete” layout was the same overload problem we were hired to fix.</strong> It just looked nicer.</p>
+            <p>So I rebuilt it around the score and this week’s fixes and moved the rest into dropdowns. There’s less on the screen now. But it’s a dashboard they’ll actually open.</p>
+          </div>
+          <figure class="srf-vis fml-reveal">
+            <div class="srf-ba">
+              <div><p class="srf-ba__cap">Before · everything on one long page</p><div class="srf-ba__shot"><img src="/figma-projects/surf/before.jpg" width="1440" height="1985" loading="lazy" alt="The first version: a long page with the score, stats, a large visits graph, and full top pages and top keywords tables all visible at once"></div></div>
+              <div><p class="srf-ba__cap srf-ba__cap--after">After · fixes first, details on demand</p><div class="srf-ba__shot srf-ba__shot--after"><img src="/figma-projects/surf/after.jpg" width="1440" height="1024" loading="lazy" alt="The final Overview: the SEO score and this week's fixes at the top, with the four stats under them and details collapsed"></div></div>
+            </div>
+            <figcaption>Less on the page, and a page they’ll open.</figcaption>
+          </figure>
+        </section>
+
+        <section class="fml-section" id="process">
+          <div class="fml-head fml-reveal">
+            <p class="fml-label">How I got there</p>
+            <h2>What Surf’s team needed</h2>
+            <p>Surf’s search traffic matters a lot, because that’s how new people find the product. The team was tracking it in Ubersuggest. It worked, sort of. But it was built for SEO specialists, not founders. It was mostly keywords, and it only helped if someone remembered to open it and dig around.</p>
+            <p>Surf asked for an SEO tool the team could understand in a couple of minutes. Our team pitched a custom dashboard built around that one idea.</p>
+          </div>
+
+          <div class="fml-sub fml-reveal">
+            <h3>Research</h3>
+            <p>I worked mostly with Surf’s marketing lead, who gathered feedback from the founders and the content team. I also went through the tools they’d already tried, Ubersuggest and Google Search Console, to see where they fell short. Four things stood out.</p>
+          </div>
+          <div class="fml-insights srf-insights">
+            <article class="fml-insight fml-reveal">
+              <div class="fml-insight__finding"><h3>Everything showed up at once</h3><p>Every metric got the same weight. Most of it didn’t matter to them, so they stopped looking.</p></div>
+              <div class="fml-insight__solution"><p class="fml-insight__tag">Design Solution</p><p>One thing on top, everything else under it.</p></div>
+            </article>
+            <article class="fml-insight fml-reveal">
+              <div class="fml-insight__finding"><h3>The words got in the way</h3><p>Simple questions like “are we doing better?” were hard to answer through all the SEO jargon.</p></div>
+              <div class="fml-insight__solution"><p class="fml-insight__tag">Design Solution</p><p>Every label has to make sense to a founder.</p></div>
+            </article>
+            <article class="fml-insight fml-reveal">
+              <div class="fml-insight__finding"><h3>Nothing told them what to do</h3><p>Problems only showed up if someone went looking for them.</p></div>
+              <div class="fml-insight__solution"><p class="fml-insight__tag">Design Solution</p><p>Point at what changed and what needs fixing, tagged by impact.</p></div>
+            </article>
+            <article class="fml-insight fml-reveal">
+              <div class="fml-insight__finding"><h3>They check often but only for a minute or two</h3><p>A few times a week, a couple of minutes each. Not long analysis sessions.</p></div>
+              <div class="fml-insight__solution"><p class="fml-insight__tag">Design Solution</p><p>Design for the quick check-in first.</p></div>
+            </article>
+          </div>
+          <p class="fml-body fml-reveal">I also looked at how other tools handle this. Semrush has clear sections, but everything is blue, so numbers blur together, and its many tabs suit power users, not a quick check-in. Framer Analytics was the opposite: easy to scan, with a strong visual system. That became our bar.</p>
+
+          <div class="fml-sub fml-reveal">
+            <h3>The problems</h3>
+          </div>
+          <div class="fml-findings fml-findings--three srf-probs">
+            <article class="fml-finding fml-reveal"><strong>P1 · Overload</strong><p>Too much on the screen, and nothing tells you where to look.</p></article>
+            <article class="fml-finding fml-reveal"><strong>P2 · Jargon</strong><p>Metrics named for SEO experts, not a busy founder.</p></article>
+            <article class="fml-finding fml-reveal"><strong>P3 · Reactive</strong><p>The tool waits for you. It never says what needs attention.</p></article>
+          </div>
+          <p class="fml-body fml-reveal"><strong>The rule:</strong> every check-in has to make sense in about two minutes.</p>
+
+          <div class="srf-hmw fml-reveal">
+            <div class="srf-hmw__inner">
+              <p class="srf-hmw__label">How might we</p>
+              <p class="srf-hmw__q">How might we help Surf’s team see how their site is doing and what to fix this week in a couple of minutes?</p>
+              <ul class="srf-hmw__list">
+                <li><strong>P1</strong>Show only the few numbers they care about and keep the details one click away?</li>
+                <li><strong>P2</strong>Label SEO metrics in words a founder already uses?</li>
+                <li><strong>P3</strong>Flag what needs fixing so nobody has to dig for it?</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="fml-sub fml-reveal">
+            <h3>Deciding what matters</h3>
+            <p>Before I designed any screens, I sat down with Surf to rank every metric by how much they cared about it. <strong>That ranking became the layout.</strong> The most important thing sits at the top. The least important gets tucked away.</p>
+          </div>
+          <ol class="srf-rank fml-reveal">
+            <li><span class="srf-rank__bar">Page visits and visibility</span><p>The big one. It sits at the top of the page.</p></li>
+            <li><span class="srf-rank__bar">Top keywords</span><p>Kept light. They told us not to obsess over keywords.</p></li>
+            <li><span class="srf-rank__bar">Keyword opportunities</span><p>Keywords that matter but aren’t performing yet.</p></li>
+            <li><span class="srf-rank__bar">Competitors</span><p>Who else ranks for the same searches.</p></li>
+            <li><span class="srf-rank__bar">AI visibility</span><p>How often Surf shows up in AI answers.</p></li>
+          </ol>
+
+          <div class="fml-sub fml-reveal">
+            <h3>Keeping v1 small</h3>
+            <p>We only compare this week to last week. That was on purpose. Week over week answers the one question the team asks every time: <strong>did things get better or worse?</strong> It also kept the build doable in 8 weeks.</p>
+          </div>
+        </section>
+
+        <section class="fml-section" id="results">
+          <div class="fml-head fml-reveal">
+            <p class="fml-label">Results</p>
+            <h2>Shipped in 8 weeks and handed off to Surf’s team</h2>
+            <p>Our developers built the dashboard within the 8 weeks. Now the founders and content team have one place to check how the site is doing, without digging through a tool made for SEO specialists.</p>
+            <!-- Hidden until confirmed with Surf: how often the team uses it, plus a quote if Morris gets one. -->
+          </div>
+        </section>
+
+        <section class="fml-section">
+          <div class="fml-head fml-head--tight fml-reveal">
+            <p class="fml-label">Results</p>
+            <h2>My key takeaways from this project</h2>
+          </div>
+          <dl class="fml-takeaways fml-reveal">
+            <div><dt>What I learned</dt><dd><p>This was my first time designing for a specific team instead of the general public. I could talk to the people using it, and <strong>their feedback reshaped the product while we were building it.</strong></p><p>Seeing our everything-on-one-page version get pushed back showed me that less really is more. The best dashboard wasn’t the one with the most data. It was the one that answered “what should we do this week?” the fastest.</p></dd></div>
+            <div><dt>What’s next</dt><dd><strong>Historical trends.</strong> Right now you see this week versus last week. Next, I’d show whether a change is a real pattern or a one-week blip, so the team can tell which content updates actually worked.</dd></div>
+          </dl>
+        </section>
+
+      </main>
+    </div>
+    <div class="site-footer-frame"><footer class="site-footer"><div class="site-footer__top"><div class="site-footer__contact"><a class="site-footer__email" href="mailto:morrislam04@gmail.com">morrislam04@gmail.com</a><div class="site-footer__icons"><span class="site-footer__copy"><button type="button" class="site-footer__icon" data-copy-email="morrislam04@gmail.com" aria-label="Copy email address"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button><span class="site-footer__toast" role="status" aria-live="polite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-toast-label></span></span></span><a class="site-footer__icon" href="https://www.linkedin.com/in/morrislam/" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 10.5v6M8 7.5v.01M12 16.5v-6M12 13c0-1.5 1-2.5 2.3-2.5S16.5 11.5 16.5 13v3.5"/></svg></a><a class="site-footer__icon" href="https://drive.google.com/file/d/1N7azNvvcwgFUNwlC41Dgx3ChEKDTGv8W/view?usp=sharing" target="_blank" rel="noopener" aria-label="Resume (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></a></div></div><nav aria-label="Footer"><ul class="site-footer__nav"><li><a href="/">home page</a></li><li><a href="/about">about me</a></li><li><a href="/sidequests">sidequests</a></li><li><a href="/findmylab2026">findmylab</a></li><li><a href="/cattlelog">cattlelog</a></li><li class="site-footer__copyright">© 2026 morris lam</li></ul></nav></div><p class="site-footer__wordmark" aria-hidden="true">morrisss laamm</p></footer></div><script src="/site-footer.js?v=1" defer></script>
+    <script src="/hero-animation.js?v=567e6af7ac80" defer></script>
+    <script src="/fml-case.js?v=6" defer></script>
+    <script src="/surf2026.js?v=1" defer></script>
+    <script src="/findmylab2026.js?v=20261019-1" defer></script>
+  </body>
+</html>
