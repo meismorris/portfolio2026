@@ -1145,3 +1145,11 @@ body .case-navbar { -webkit-backdrop-filter: none; backdrop-filter: none; }
 .fml-panel__subtitle, .project-stat__text { color: rgba(0, 0, 0, .75); }
 .project-stat__text strong { color: #000; }
 @media (min-width: 1001px) { .selected-projects__list { gap: 48px 32px; } }
+
+/* Stat icon tiles are squircles (a superellipse, n = 5, like app icons) instead of rounded squares.
+   A mask works in every browser; CSS corner-shape: squircle is Chrome-only for now. */
+.project-stat__tile {
+  border-radius: 0;
+  -webkit-mask: url("/figma-projects/card-stats/squircle.svg") center / 100% 100% no-repeat;
+  mask: url("/figma-projects/card-stats/squircle.svg") center / 100% 100% no-repeat;
+}
